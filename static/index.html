@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知闻 · 新闻检索</title><link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/styles.css">
+</head><body>
+<header><div class="container top">
+<a class="brand" href="#home"><img src="/static/logo.svg" alt="">知闻</a>
+<nav><a href="#home" id="homeNav">新闻首页</a><a href="#ai" id="aiNav"><i data-icon="stars"></i>AI 搜索</a><a href="#saved" id="savedNav">我的收藏</a></nav>
+<button id="jumpHot" aria-label="社会热榜"><i data-icon="fire"></i></button><button class="dataBtn" aria-label="数据中心" id="openData"><i data-icon="db"></i><span>数据中心</span><b></b></button>
+</div></header>
+<section class="hero" id="hero">
+<div id="landscape"></div>
+<div class="searchArea">
+<div class="modes"><button data-mode="keyword"><i data-icon="text"></i>关键词</button><button data-mode="wildcard"><i data-icon="wild"></i>通配符</button><button data-mode="semantic"><i data-icon="stars"></i>语义检索</button></div>
+<form id="form" role="search" autocomplete="off"><i data-icon="search"></i><input id="query" type="search" maxlength="100" aria-label="新闻搜索" placeholder="搜索你关心的新闻"><button class="red" type="submit">搜索</button><div id="suggestions" hidden></div></form>
+<div class="trends" id="trends"></div>
+</div>
+</section>
+<main class="container grid">
+<div class="content">
+<div id="summary" hidden></div>
+<div class="panel" id="listing">
+<div class="tabs" id="tabs"></div>
+<div id="filters"></div>
+<div id="list"></div><div id="pagination"></div>
+</div>
+</div>
+<aside><div class="panel" id="related" hidden></div>
+<div class="panel ranking"><div class="panelTitle"><i data-icon="fire"></i><strong>社会热榜</strong><button id="heatInfo" title="热度计算说明" aria-label="热度计算说明"><i data-icon="help"></i></button><span id="updated"></span></div>
+<div id="heatExplain" hidden>综合发布时间、同题报道数量和本地阅读次数计算热度，随时间衰减。榜单对高度相似的报道去重。</div>
+<div id="hot"></div></div>
+<div class="panel" id="history"></div>
+</aside></main>
+<button id="goTop" aria-label="回到顶部" hidden><i data-icon="arrow"></i></button><footer>知闻 · 新闻信息检索系统 <span>仅供课程学习与研究</span></footer>
+<dialog id="modal"><button class="close" aria-label="关闭" id="close"><i data-icon="close"></i></button><div id="inside"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script src="/static/art.js"></script><script src="/static/main.js"></script>
+</body></html>

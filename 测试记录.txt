@@ -1,0 +1,19 @@
+total 33663 live {'cnBeta': 81, '中国新闻网': 78, '人民网': 81, '新华网': 70} last update {'added': 96, 'error': '', 'running': False, 'sites': [{'errors': 0, 'extracted': 26, 'found': 151, 'reason': [], 'site': '人民网'}, {'errors': 0, 'extracted': 26, 'found': 144, 'reason': [], 'site': '中国新闻网'}, {'errors': 0, 'extracted': 26, 'found': 163, 'reason': [], 'site': '新华网'}, {'errors': 0, 'extracted': 26, 'found': 111, 'reason': [], 'site': 'cnBeta'}], 'time': '2026-12-14 14:20:52'}
+docs/unique URLs/unique bodies/vectors 33663 33663 33663 33663
+keyword 人工智能 2737 四部门：提升全民人工智能素养，强化人工智能赋能教育
+warm HTTP median / p95 (ms) 13.3 14.0
+wildcard 人?智能 2770 2026世界智能产业博览会开幕 “人工智能+”催生智能经济新形态
+warm HTTP median / p95 (ms) 105.8 110.9
+wildcard 新*汽车 1185 促进汽车数据跨境流动 中欧汽车工业协会签署备忘录
+warm HTTP median / p95 (ms) 40.1 45.6
+semantic 如何保障老年人的晚年生活 200 报告认为个人要为老年健康状况承担至少八成责任
+warm HTTP median / p95 (ms) 18.4 19.7
+Newest searchable: 33638 豆包手机助手团队：今日22时下线系统级智能体服务
+甘肃省预拨了多少钱？ 甘肃省预拨了2000万元。 0.32 s
+这些报道提到了哪些应急措施？ 这些报道提到了以下应急措施：
+
+1. 人员搜救
+2. 贫困群众转移安置
+3. 排危除险
+4. 倒损民房修复 2.45 s
+PASS
