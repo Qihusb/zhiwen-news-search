@@ -23,14 +23,10 @@ assert db.execute('select count(*) from idx').fetchone()[0]==n
 assert all(db.execute("select category from docs where id=?",(d['id'],)).fetchone()[0]=='社会' for d in stats['hot']) and stats['hot']
 assert all(Path('static/images',img).is_file() for img, in db.execute("select image from docs where image!=''"))
 assert get('suggest',q='人工智')
-for q,mode in [('人工智能','keyword'),('人?智能','wildcard'),('新*汽车','wildcard'),('如何保障老年人的晚年生活','semantic')]:
+for q,mode in [('人工智能','keyword'),('人工智能 教育','hybrid'),('如何保障老年人的晚年生活','semantic')]:
     r=get(q=q,mode=mode)
     print(mode,q,r['total'],r['items'][0]['title'])
     assert r['items'] and r['related'] and all(i['snippet'] for i in r['items'])
-    if mode=='wildcard':
-        for i in r['items']:
-            title,body=db.execute('select title,body from docs where id=?',(i['id'],)).fetchone()
-            assert any(re.search(q.replace('*','.*').replace('?','.'),t,re.S) for t in [title,body])
     if mode=='semantic':
         v=[i['cosine'] for i in r['items']]
         assert v==sorted(v,reverse=True)
@@ -48,7 +44,7 @@ assert top and all(i['source']=='人民网' for i in top)
 k=top[0]['id']
 similar=get(similar=k)
 assert similar['seed']==top[0]['title'] and all(d['id']!=k for d in similar['items'])
-assert get(q='zxyzznosucharticle831279')['total']==0
+assert get(q='zxyzznosucharticle831279',mode='keyword')['total']==0
 assert s.get(args.url+'search',params={'mode':'wildcard','q':'*?'}).status_code==400
 assert get(saved=str(k))['items'][0]['id']==k
 fresh=db.execute("select id,title from docs where origin='live' order by published desc limit 1").fetchone()
@@ -59,7 +55,7 @@ if args.llm:
     single=([example[0]['id']],'甘肃省预拨了多少钱？') if example else ([k],'请概括这篇报道。')
     for ids,q in [single,([x['id'] for x in top[:3]],'请分别概括这些报道。')]:
         t=time.time()
-        r=s.post(args.url+'ask',json=dict(ids=ids,question=q),timeout=120)
+        r=s.post(args.url+'ask',json=dict(ids=ids,question=q,model='local'),timeout=120)
         r.raise_for_status()
         a=r.json()['answer']
         print(q,a,round(time.time()-t,2),'s')

@@ -1,0 +1,8 @@
+{
+  "doc_count": 33572,
+  "snapshot_sha256": "608a2125084b6bf4c29c6d9b9c36155d6ce5b9b3dda2fec9a86c77a6c2c7ac08",
+  "pool_depth": 5,
+  "fusion_depth": 50,
+  "rrf_k": 60,
+  "created_local": "2026-12-19 01:53:05"
+}

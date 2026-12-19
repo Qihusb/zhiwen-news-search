@@ -13,6 +13,7 @@ close:'M6 6L18 18M18 6L6 18',
 similar:'M8 8h13v13H8ZM16 5V3H3V16H5',
 refresh:'M20 10a8.2 8.2 0 0 0-14-4L3 9M3 4v5h5M4 14a8.2 8.2 0 0 0 14 4l3-3M21 20v-5h-5',
 clock:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 6v6l4 2',
+settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19',
 arrow:'M4 12H20M14 6L20 12L14 18'
 }
 function icon(k,fill=false){return '<i><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="'+(fill||k==='fire'?'currentColor':'none')+'"><path d="'+paths[k]+'"/></svg></i>'}
@@ -21,13 +22,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&
 const num=x=>Number(x).toLocaleString('en-US')
 const read=k=>JSON.parse(localStorage.getItem(k)||'[]')
 const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v))
-let stats,mode='keyword',view={},version=0,detail=0,toastTimer,selected=-1,jobTimer,dropTimer,askToken=0
+let stats,mode='hybrid',view={},version=0,detail=0,toastTimer,selected=-1,jobTimer,dropTimer,askToken=0
+let evidenceRefs=[]
+const overviewCache=new Map()
+const selectedModel=()=>localStorage.getItem('news_ai_model')==='local'?'local':'deepseek'
+const modelLabel=()=>selectedModel()==='local'?'Qwen2.5-1.5B-Instruct（本地）':'DeepSeek Flash（API）'
 const saved=()=>read('saved')
-const modes={keyword:'输入关键词，搜索你关心的新闻',wildcard:'用 * 匹配任意长度，? 匹配一个字符，如 新*汽车',semantic:'用一句话描述你想了解的事，如 未来如何养老'}
+const modes={keyword:'输入关键词，搜索你关心的新闻',semantic:'用一句话描述你想了解的事，如 未来如何养老',hybrid:'输入关键词或问题，搜索相关新闻'}
 const categories=['','要闻','社会','科技','财经','国际','体育','文娱']
 async function api(url,body){
  const res=await fetch('/api/'+url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
- const data=await res.json()
+ if(res.status===404&&(url==='models'||url==='chat'))throw Error('当前后台版本较旧，请重新运行 start.cmd，并打开启动窗口显示的新地址。')
+ let data;try{data=await res.json()}catch(e){throw Error('服务返回异常，请重新启动知闻后重试。')}
  if(!res.ok)throw Error(data.error||'请求失败，请重试')
  return data
 }
@@ -41,16 +47,17 @@ function go(x){
  else location.hash=h
 }
 function setMode(m){
- mode=m in modes?m:'keyword'
+ mode=m in modes?m:'hybrid'
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode))
  $('query').placeholder=modes[mode]
 }
 function run(q,chosen=mode){
  q=q.trim()
  if(!q){$('query').focus();return}
+ overviewCache.clear()
  write('recent',[q,...read('recent').filter(t=>t!==q)].slice(0,9))
  $('suggestions').hidden=true
- go({q,mode:chosen,tab:view.tab==='ai'?'ai':'home'})
+ go({q,mode:chosen,tab:'home'})
 }
 function historyBox(){
  const recent=read('recent')
@@ -107,25 +114,45 @@ function pages(r){
 async function overview(items,token){
  const el=$('summary')
  el.hidden=false
- let docs=items.slice(0,4)
- el.innerHTML='<div class="row"><h3>'+icon('stars')+' AI 综合回答</h3><small>本地 Qwen2.5 · '+docs.length+' 篇参考报道</small></div><div class="answer">正在阅读检索结果并生成回答…</div><div class="refs">'+docs.map((d,i)=>'<button data-id="'+d.id+'">['+(i+1)+'] '+esc(d.title)+'</button>').join('')+'</div>'
+ evidenceRefs=[]
+ el.innerHTML='<div class="row"><h3>'+icon('stars')+' AI 综合回答</h3><small>'+esc(modelLabel())+'</small></div><p class="evidenceIntro">正在筛选前 100 条候选报道…</p><div class="answer">正在选择相关报道并整理回答，可能需要一些时间…</div>'
  try{
-  let r=await api('ask',{ids:docs.map(d=>d.id),question:view.q})
-  if(token===version)el.querySelector('.answer').textContent=r.answer
+  const payload={question:view.q,model:selectedModel(),mode,source:view.source||'',days:view.days||'',cat:view.cat||''}
+  const cacheKey=JSON.stringify(payload)
+  if(!overviewCache.has(cacheKey))overviewCache.set(cacheKey,api('overview',payload).catch(e=>{overviewCache.delete(cacheKey);throw e}))
+  let r=await overviewCache.get(cacheKey)
+  if(token!==version)return
+  evidenceRefs=[]
+  el.querySelector('.evidenceIntro').textContent='从 '+r.candidate_count+' 条候选中筛选 '+r.source_count+' 篇报道，阅读'+(payload.model==='local'?'正文片段':'已保存正文')+'生成回答'
+  if((r.claims||[]).length){
+   const claims=r.claims.map(claim=>{
+    const refs=claim.evidence.map(e=>{const i=evidenceRefs.push(e)-1;return '<button class="citation" data-evidence="'+i+'" aria-label="查看来源 '+(i+1)+'：'+esc(e.title)+'">'+(i+1)+'</button>'}).join('')
+    const lead=claim.kind==='lead'
+    return '<li'+(lead?' class="answerLead"':'')+'>'+(lead?'<span class="leadLabel">核心要点</span>':(claim.heading?'<strong class="claimHeading">'+esc(claim.heading)+'：</strong>':''))+esc(claim.text)+' '+refs+'</li>'
+   }).join('')
+   const sources=evidenceRefs.map((e,i)=>'<li><button class="sourceItem" data-evidence="'+i+'"><span class="sourceIndex">'+(i+1)+'</span><span><strong>'+esc(e.title)+'</strong><small>'+esc(e.source)+' · '+esc(e.published.slice(0,10))+'</small></span></button></li>').join('')
+   el.querySelector('.answer').innerHTML='<p class="evidenceNotice">AI 根据报道整理，点击引用可定位原文。</p><ol class="evidenceClaims">'+claims+'</ol><details class="evidenceSources"><summary>查看引用来源 <span>'+evidenceRefs.length+'</span></summary><ol>'+sources+'</ol></details>'
+  }else el.querySelector('.answer').textContent=r.answer
  }catch(e){if(token===version)el.querySelector('.answer').textContent=e.message}
 }
 async function render(){
  const token=++version
  $('modal').close();$('suggestions').hidden=true;$('summary').hidden=true
  view=Object.fromEntries(new URLSearchParams(location.hash.slice(1)))
- if(location.hash==='#ai'||location.hash==='#saved')view={tab:location.hash.slice(1)}
- const ai=view.tab==='ai',fav=view.tab==='saved',searching=view.q||view.similar
- for(let tab of ['ai','home','saved'])$(tab+'Nav').classList.toggle('active',tab===(view.tab||'home'))
+ if(location.hash==='#chat'){
+  view={tab:'chat'};$('hero').hidden=true;document.querySelector('main.grid').hidden=true;$('chatWorkspace').hidden=false
+  $('homeNav').classList.remove('active');$('savedNav').classList.remove('active');$('chatNav').classList.add('active')
+  $('jumpHot').hidden=true;renderChat();return
+ }
+ $('chatWorkspace').hidden=true;document.querySelector('main.grid').hidden=false;$('chatNav').classList.remove('active');$('jumpHot').hidden=false
+ if(location.hash==='#ai')view={tab:'home'}
+ if(location.hash==='#saved')view={tab:'saved'}
+ const fav=view.tab==='saved',searching=view.q||view.similar,ai=!!view.q&&!fav&&$('aiEnabled').checked
+ for(let tab of ['home','saved'])$(tab+'Nav').classList.toggle('active',tab===(fav?'saved':'home'))
+ $('ranking').hidden=ai
  $('hero').hidden=fav
- setMode(view.mode||(ai?'semantic':'keyword'))
+ setMode(view.mode||'hybrid')
  $('query').value=view.q||''
- $('form').querySelector('button').textContent=ai?'AI 搜索':'搜索'
- if(ai&&!view.q)$('query').placeholder='提出问题，AI 将结合多篇新闻回答并列出来源'
  $('related').hidden=true;$('list').innerHTML='<div class="empty">正在检索…</div>'
  $('filters').innerHTML=$('pagination').innerHTML=$('tabs').innerHTML=''
  historyBox()
@@ -136,18 +163,18 @@ async function render(){
   const r=await api('search?'+new URLSearchParams(opts))
   if(token!==version)return
   if(searching){
-   $('tabs').innerHTML='<h2>'+(r.seed?'相似新闻':'搜索结果')+'</h2><small>'+(mode==='semantic'||r.seed?'取相关度最高的 ':'共 ')+num(r.total)+' 条 · '+r.ms+' ms</small>'
+   $('tabs').innerHTML='<h2>'+(r.seed?'相似新闻':'搜索结果')+'</h2><small>'+((mode==='semantic'||mode==='hybrid'||r.seed)?'候选结果 ':'共 ')+num(r.total)+' 条 · '+r.ms+' ms</small>'
    filters()
    if(r.seed)$('filters').insertAdjacentHTML('afterbegin','<p class="muted" style="margin-top:12px">相似于《'+esc(r.seed)+'》</p>')
    if(r.related.length){$('related').hidden=false;$('related').innerHTML='<div class="panelTitle"><strong>相关搜索</strong></div><div class="chips">'+chips(r.related)+'</div>'}
    if(ai&&r.items.length)overview(r.items,token)
+   else if(ai){$('summary').hidden=false;$('summary').innerHTML='<div class="row"><h3>'+icon('stars')+' AI 综合回答</h3></div><p class="evidenceNotice">没有找到相关报道，无法生成回答。</p>'}
   }else if(fav)$('tabs').innerHTML='<h2>我的收藏</h2><small>'+r.total+' 篇 · 保存在当前浏览器</small>'
   else $('tabs').innerHTML=categories.map(cat=>'<button class="'+(cat===(view.cat||'')?'active':'')+'" data-cat="'+cat+'">'+(cat||'推荐')+'</button>').join('')+'<button class="refresh" id="nextBatch">'+icon('refresh')+'换一批</button>'
   $('list').innerHTML=r.items.map(d=>articleCard(d,r.terms)).join('')||'<div class="empty">'+(fav?'暂无收藏，点击新闻旁的书签即可收藏':'未找到匹配的新闻，试试换个关键词或放宽筛选条件')+'</div>'
   $('pagination').innerHTML=pages(r)
   if(+view.page>1||view.cat)$('listing').scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
-  if(ai&&!view.q)$('query').focus()
  }catch(e){$('list').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
 }
 
@@ -156,15 +183,17 @@ function show(html){
  if(!$('modal').open)$('modal').showModal()
  $('modal').scrollTop=0
 }
-async function openArticle(id,focus){
+async function openArticle(id,focus,quote=''){
+ askToken++
  detail=id
  let d=await api('article/'+id)
  if(detail!==id)return
- show('<h2>'+esc(d.title)+'</h2><div class="meta"><span>'+esc(d.source)+'</span>'+d.published+'<span>'+(d.origin==='live'?'站点采集':'归档语料')+'</span><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">查看原文 ↗</a><div class="actions"><button data-similar="'+id+'">'+icon('similar')+'相似新闻</button>'+bookmark(id)+'</div></div>'+
- '<section class="qa"><div class="row"><h3>'+icon('stars')+' 读新闻，问 AI</h3><small>本地 Qwen2.5 · 仅依据本篇</small></div><div class="answer" id="answer"><button class="hint" data-question="这篇新闻讲了什么？用两三句话概括。">概括全文</button> <button class="hint" data-question="报道中有哪些关键数字？这些数字分别表示什么？">提取关键数字</button></div><form id="askForm"><input id="question" placeholder="针对本篇新闻提问…" maxlength="220" required autocomplete="off"><button id="askButton" class="red">提问 '+icon('arrow')+'</button></form></section>'+
- (d.image?'<img class="detailImg" src="/static/images/'+esc(d.image)+'" alt="报道配图">':'')+'<div class="body">'+esc(d.body)+'</div><div class="chips">'+chips(d.tags.split(' ').filter(Boolean))+'</div>')
+ show('<article class="articleDetail"><div class="articleKicker">知闻 <span>/</span> 新闻阅读</div><h2>'+esc(d.title)+'</h2><div class="meta articleMeta"><span class="articleSource">'+esc(d.source)+'</span><time>'+esc(d.published)+'</time><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">查看原文 ↗</a><div class="actions"><button data-similar="'+id+'">'+icon('similar')+'相似新闻</button>'+bookmark(id)+'</div></div>'+
+ (d.image?'<div class="articleImage"><img class="detailImg" src="/static/images/'+esc(d.image)+'" alt="报道配图"></div>':'')+'<div class="body">'+(quote&&d.body.includes(quote)?esc(d.body.slice(0,d.body.indexOf(quote)))+'<mark id="evidenceTarget">'+esc(quote)+'</mark>'+esc(d.body.slice(d.body.indexOf(quote)+quote.length)):esc(d.body))+'</div><div class="chips">'+chips(d.tags.split(' ').filter(Boolean))+'</div>'+
+ '<section class="qa"><div class="row"><h3>'+icon('stars')+' 读新闻，问 AI</h3><small>'+esc(modelLabel())+' · 仅依据本篇</small></div><div class="answer" id="answer"><button class="hint" data-question="这篇新闻讲了什么？用两三句话概括。">概括全文</button> <button class="hint" data-question="报道中有哪些关键数字？这些数字分别表示什么？">提取关键数字</button></div><form id="askForm"><input id="question" placeholder="针对本篇新闻提问…" maxlength="220" required autocomplete="off"><button id="askButton" class="red">提问 '+icon('arrow')+'</button></form></section></article>')
  $('askForm').onsubmit=e=>{e.preventDefault();ask($('question').value)}
  if(focus)$('question').focus()
+ if(quote&&$('evidenceTarget'))$('evidenceTarget').scrollIntoView({block:'center'})
 }
 async function ask(q){
  if(!q.trim())return
@@ -172,7 +201,7 @@ async function ask(q){
  $('question').value=q;$('askButton').disabled=true
  $('answer').textContent='正在阅读新闻，请稍候…'
  try{
-  const r=await api('ask',{ids:[detail],question:q})
+  const r=await api('ask',{ids:[detail],question:q,model:selectedModel()})
   if(token===askToken)$('answer').textContent=r.answer
  }catch(e){if(token===askToken)$('answer').textContent=e.message}
  finally{if(token===askToken)$('askButton').disabled=false}
@@ -192,6 +221,15 @@ $('close').onclick=()=>$('modal').close()
 $('modal').onclose=()=>{detail=0;askToken++;clearTimeout(jobTimer)}
 $('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()}
 $('openData').onclick=dataCenter
+$('openSettings').onclick=async()=>{
+ detail=0
+ try{
+  const r=await api('models')
+  show('<h2>模型设置</h2><label class="modelSetting">默认模型<select id="modelChoice"><option value="deepseek">DeepSeek Flash（API）</option><option value="local">Qwen2.5-1.5B-Instruct（本地）</option></select></label>'+(!r.deepseek_configured?'<p class="muted">API 尚未配置，请联系系统管理员。</p>':'')+'<p class="muted">使用 API 模型时，问题及相关报道将发送至模型服务。</p><button id="saveModel" class="red">保存设置</button>')
+  $('modelChoice').value=selectedModel()
+  $('saveModel').onclick=()=>{localStorage.setItem('news_ai_model',$('modelChoice').value);$('chatModelName').textContent=modelLabel();$('modal').close();toast('默认模型已保存')}
+ }catch(e){toast(e.message)}
+}
 $('heatInfo').onclick=()=>$('heatExplain').hidden=!$('heatExplain').hidden
 $('form').onsubmit=e=>{
  e.preventDefault()
@@ -202,7 +240,7 @@ $('query').oninput=()=>{
  clearTimeout(dropTimer)
  let q=$('query').value.trim()
  $('suggestions').hidden=true;selected=-1
- if(!q||mode==='wildcard')return
+ if(!q)return
  dropTimer=setTimeout(async()=>{
   const titles=await api('suggest?q='+encodeURIComponent(q))
   if(q!==$('query').value.trim()||document.activeElement!==$('query'))return
@@ -225,9 +263,10 @@ document.addEventListener('click',async e=>{
  const a=b.dataset
  if(a.mode){setMode(a.mode);$('query').focus();if(view.q&&$('query').value.trim())run($('query').value);return}
  if(a.suggest)return run(a.suggest)
- if(a.term){$('modal').close();return run(a.term,'keyword')}
+ if(a.term){$('modal').close();return run(a.term,mode)}
  if(a.id||a.ask)return openArticle(+(a.id||a.ask),!!a.ask)
  if(a.question)return ask(a.question)
+ if(a.evidence!=null){const ref=evidenceRefs[+a.evidence];if(ref)return openArticle(ref.doc_id,false,ref.quote)}
  if(a.similar){$('modal').close();return go({similar:a.similar})}
  if(a.save){
   let id=+a.save,yes=saved().includes(id)
@@ -249,4 +288,6 @@ document.addEventListener('click',async e=>{
 window.addEventListener('scroll',()=>$('goTop').hidden=window.scrollY<390,{passive:true})
 setInterval(()=>{if(!document.hidden&&!$('modal').open)loadStats().catch(()=>{})},300000)
 window.addEventListener('hashchange',render)
+$('aiEnabled').checked=localStorage.getItem('news_ai_enabled')!=='off'
+$('aiEnabled').onchange=()=>{localStorage.setItem('news_ai_enabled',$('aiEnabled').checked?'on':'off');if(view.q)render()}
 render()

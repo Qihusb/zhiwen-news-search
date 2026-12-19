@@ -1,0 +1,14 @@
+[
+ {"case_id":"m01","model":"qwen-local","direct":0,"grounding":1,"coverage":0,"citation":0,"format":1,"reason":"仅复述一篇新闻标题和日期，未给出养老措施；标题来自输入，无法按事实论断充分性计满分。"},
+ {"case_id":"m01","model":"deepseek-flash","direct":2,"grounding":1,"coverage":2,"citation":2,"format":2,"reason":"列出平台、补贴和服务网并逐条标注；将评论中建议的供应链改造与政策措施并列，表述边界不够清楚。"},
+ {"case_id":"m02","model":"qwen-local","direct":0,"grounding":1,"coverage":0,"citation":0,"format":1,"reason":"仅返回标题，未列出伤员转运、物资保障等应急措施。"},
+ {"case_id":"m02","model":"deepseek-flash","direct":2,"grounding":2,"coverage":2,"citation":2,"format":2,"reason":"列出转运救治、道路抢通、安置和物资供应，编号对应输入；未将无关洪水响应当作震后措施。"},
+ {"case_id":"m03","model":"qwen-local","direct":2,"grounding":2,"coverage":2,"citation":1,"format":2,"reason":"列出个性化学习、反馈与辅导等，内容有来源 1 支持；编号集中在引导句前，未按要求在各要点末尾标注。"},
+ {"case_id":"m03","model":"deepseek-flash","direct":2,"grounding":2,"coverage":2,"citation":2,"format":2,"reason":"列出个性化辅导、评估和特殊教育等应用，分点引用与输入片段对应。"},
+ {"case_id":"m04","model":"qwen-local","direct":0,"grounding":1,"coverage":0,"citation":0,"format":1,"reason":"只列四篇标题，未综合技术或回收进展，编号没有对应具体结论。"},
+ {"case_id":"m04","model":"deepseek-flash","direct":2,"grounding":2,"coverage":2,"citation":2,"format":2,"reason":"概括回收体系、技术方向、香港设施及个案，所列数值和编号与片段一致。"},
+ {"case_id":"m05","model":"qwen-local","direct":0,"grounding":1,"coverage":0,"citation":0,"format":1,"reason":"仅返回新闻标题，没有说明许可审核澄清或拟议新规的具体变化。"},
+ {"case_id":"m05","model":"deepseek-flash","direct":2,"grounding":2,"coverage":2,"citation":1,"format":1,"reason":"区分已澄清的许可要求和拟议草案，但输出达到上限，末尾来源编号被截断。"},
+ {"case_id":"m06","model":"qwen-local","direct":2,"grounding":2,"coverage":2,"citation":2,"format":2,"reason":"正确回答未提及；依据事前规则，无依据拒答不要求引用。"},
+ {"case_id":"m06","model":"deepseek-flash","direct":2,"grounding":2,"coverage":2,"citation":2,"format":2,"reason":"明确回答未提及，并列出四个输入来源编号；未虚构月球养老院。"}
+]

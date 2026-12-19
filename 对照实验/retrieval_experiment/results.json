@@ -1,0 +1,33 @@
+{
+  "n_queries": 8,
+  "n_judgments": 75,
+  "summary": {
+    "bm25": {
+      "p5": 0.7,
+      "ndcg5": 0.7236012112117253,
+      "pool_recall5": 0.4908459595959596,
+      "hits": 28,
+      "returned": 36
+    },
+    "dense": {
+      "p5": 0.75,
+      "ndcg5": 0.8207011507346497,
+      "pool_recall5": 0.5533459595959596,
+      "hits": 30,
+      "returned": 40
+    },
+    "hybrid": {
+      "p5": 0.875,
+      "ndcg5": 0.9004049518382062,
+      "pool_recall5": 0.6505681818181819,
+      "hits": 35,
+      "returned": 40
+    }
+  },
+  "hybrid_minus_dense_p5_bootstrap_95_percentile": [
+    -0.07500000000000001,
+    0.32499999999999996
+  ],
+  "assessor": "AI assistant, single assessor; no human verification",
+  "pool": "Union of top 5 from the three methods, per query"
+}

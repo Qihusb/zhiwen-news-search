@@ -17,23 +17,24 @@ def excerpt(body,terms):
 def query_vector(q):
     return encode(['为这个句子生成表示以用于检索相关文章：'+q])[0]
 
+def fuse_rankings(*rankings):
+    scores={}
+    for ranked in rankings:
+        for pos,ident in enumerate(ranked,1):scores[ident]=scores.get(ident,0)+1/(60+pos)
+    return scores
+
 def lookup(db,q,wild):
-    terms=re.split(r'[*?]+',q) if wild else q.split()
+    if wild:raise ValueError('通配符检索已停用')
+    terms=q.split()
     terms=[w.strip() for w in terms if chars(w)]
     if not terms:raise ValueError('请至少输入一个汉字、字母或数字')
-    if wild and sum(q.count(c) for c in '*?')>8:raise ValueError('请将通配符数量控制在 8 个以内')
     def match(words):
         expr=' AND '.join('"'+chars(term)+'"' for term in words)
         sql='SELECT rowid,bm25(idx,7,1) FROM idx WHERE idx MATCH ?'
         args=[expr]
-        if wild:
-            # FTS is a candidate filter. GLOB verifies order, adjacency and wildcard length.
-            pat='*'+q.lower().replace('[','[[]')+'*'
-            sql+=' AND rowid IN (SELECT id FROM docs WHERE id=idx.rowid AND (lower(title) GLOB ? OR lower(body) GLOB ?))'
-            args.extend([pat,pat])
         return {ident:-score for ident,score in db.execute(sql,args)}
     scores=match(terms)
-    if not scores and not wild and len(terms)==1:
+    if not scores and len(terms)==1:
         split=[w for w in jieba.cut(q) if len(w)>1 and chars(w)]
         if len(split)>1:terms=split;scores=match(split)
     return scores,terms
@@ -93,11 +94,12 @@ class Catalog:
             if q in title.lower():words.append(title)
             if len(words)>=7:break
         return words
-    def search(self,args):
+    def search(self,args,limit=10):
         start=time.perf_counter()
         now=time.time()
         q=args.get('q','').strip()
-        mode=args.get('mode','keyword')
+        mode=args.get('mode','hybrid')
+        if mode not in ('keyword','semantic','hybrid'):raise ValueError('不支持该检索方式')
         if len(q)>100:raise ValueError('查询不能超过 100 字')
         page=max(1,int(args.get('page') or 1))
         source=args.get('source','')
@@ -109,7 +111,15 @@ class Catalog:
             return (not source or d['source']==source) and (not cat or d['category']==cat) and (not days or self.stamps[k]>=now-days*86400)
         terms=[];scores={};seed='';semantic=False
         with closing(connect()) as db:
-            if args.get('similar') or (q and mode=='semantic'):
+            if q and mode=='hybrid' and not args.get('similar'):
+                lexical,terms=lookup(db,q,False)
+                lex=sorted((k for k in lexical if k in self.meta and allowed(k)),key=lambda k:(-lexical[k],-self.stamps[k],k))[:100]
+                sim=self.vectors@query_vector(q)
+                dense=[self.ids[j] for j in np.argsort(-sim) if allowed(self.ids[j])][:100]
+                scores=fuse_rankings(lex,dense)
+                ids=sorted(scores,key=lambda k:(-scores[k],k))[:200]
+                if not terms:terms=[w for w in jieba.cut(q) if len(w)>1]
+            elif args.get('similar') or (q and mode=='semantic'):
                 similar=int(args.get('similar') or 0)
                 if similar:
                     if similar not in self.meta:raise ValueError('没有找到这篇新闻')
@@ -122,7 +132,7 @@ class Catalog:
                 scores={i:float(sim[self.positions[i]]) for i in ids}
                 terms=[w for w in jieba.cut(q) if len(w)>1]
             elif q:
-                scores,terms=lookup(db,q,mode=='wildcard')
+                scores,terms=lookup(db,q,False)
                 ids=[k for k in scores if k in self.meta and allowed(k)]
                 ids.sort(key=lambda k:(scores[k],self.stamps[k]),reverse=True)
             elif 'saved' in args:
@@ -145,9 +155,9 @@ class Catalog:
             if sort=='time':ids.sort(key=self.stamps.get,reverse=True)
             if sort=='heat':ids.sort(key=lambda k:self.heat(k,now),reverse=True)
             total=len(ids);items=[]
-            for k in ids[(page-1)*10:page*10]:
+            for k in ids[(page-1)*limit:page*limit]:
                 d=self.meta[k]
                 body=db.execute('SELECT body FROM docs WHERE id=?',(k,)).fetchone()[0]
                 items.append(dict(d,snippet=excerpt(body,terms),heat=self.heat(k,now),
-                    cosine=round(scores[k],3) if semantic else None))
+                    cosine=round(scores[k],3) if semantic else None,rank_score=scores.get(k)))
         return dict(items=items,total=total,page=page,terms=terms,related=related,seed=seed,ms=round((time.perf_counter()-start)*1000,1))

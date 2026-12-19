@@ -1,0 +1,42 @@
+{
+  "qwen-local": {
+    "requests": 18,
+    "successful": 18,
+    "median_seconds": 9.759295149939135,
+    "p95_seconds": 64.31751299998723,
+    "mean_seconds": 13.316482411102495,
+    "max_seconds": 64.31751299998723,
+    "truncated": 0,
+    "scored_answers": 6,
+    "mean_score_10": 4.5,
+    "dimension_mean": {
+      "direct": 0.6666666666666666,
+      "grounding": 1.3333333333333333,
+      "coverage": 0.6666666666666666,
+      "citation": 0.5,
+      "format": 1.3333333333333333
+    },
+    "first_answers_with_citation": 5,
+    "completion_tokens_mean": 38.833333333333336
+  },
+  "deepseek-flash": {
+    "requests": 18,
+    "successful": 18,
+    "median_seconds": 1.3209374999860302,
+    "p95_seconds": 2.275100899976678,
+    "mean_seconds": 1.3047399722078505,
+    "max_seconds": 2.275100899976678,
+    "truncated": 2,
+    "scored_answers": 6,
+    "mean_score_10": 9.5,
+    "dimension_mean": {
+      "direct": 2,
+      "grounding": 1.8333333333333333,
+      "coverage": 2,
+      "citation": 1.8333333333333333,
+      "format": 1.8333333333333333
+    },
+    "first_answers_with_citation": 6,
+    "completion_tokens_mean": 193.33333333333334
+  }
+}

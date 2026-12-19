@@ -2,38 +2,42 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>知闻 · 新闻检索</title><link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/styles.css">
+<title>知闻 · 新闻检索</title><link rel="icon" type="image/png" href="/static/zhiwen-logo.png"><link rel="stylesheet" href="/static/styles.css">
 </head><body>
 <header><div class="container top">
-<a class="brand" href="#home"><img src="/static/logo.svg" alt="">知闻</a>
-<nav><a href="#home" id="homeNav">新闻首页</a><a href="#ai" id="aiNav"><i data-icon="stars"></i>AI 搜索</a><a href="#saved" id="savedNav">我的收藏</a></nav>
-<button id="jumpHot" aria-label="社会热榜"><i data-icon="fire"></i></button><button class="dataBtn" aria-label="数据中心" id="openData"><i data-icon="db"></i><span>数据中心</span><b></b></button>
+<a class="brand" href="#home"><img src="/static/zhiwen-logo.png" alt="">知闻</a>
+<nav><a href="#home" id="homeNav">新闻首页</a><a href="#chat" id="chatNav">知闻 AI</a><a href="#saved" id="savedNav">我的收藏</a></nav>
+<button id="jumpHot" aria-label="社会热榜"><i data-icon="fire"></i></button><button class="settingsBtn" id="openSettings" aria-label="模型设置"><i data-icon="settings"></i><span>模型设置</span></button><button class="dataBtn" aria-label="数据中心" id="openData"><i data-icon="db"></i><span>数据中心</span><b></b></button>
 </div></header>
 <section class="hero" id="hero">
 <div id="landscape"></div>
 <div class="searchArea">
-<div class="modes"><button data-mode="keyword"><i data-icon="text"></i>关键词</button><button data-mode="wildcard"><i data-icon="wild"></i>通配符</button><button data-mode="semantic"><i data-icon="stars"></i>语义检索</button></div>
-<form id="form" role="search" autocomplete="off"><i data-icon="search"></i><input id="query" type="search" maxlength="100" aria-label="新闻搜索" placeholder="搜索你关心的新闻"><button class="red" type="submit">搜索</button><div id="suggestions" hidden></div></form>
+<div class="modes"><button data-mode="keyword"><i data-icon="text"></i>关键词</button><button data-mode="semantic"><i data-icon="stars"></i>语义检索</button><button data-mode="hybrid"><i data-icon="search"></i>混合检索</button></div>
+<form id="form" role="search" autocomplete="off"><i data-icon="search"></i><input id="query" type="search" maxlength="100" aria-label="新闻搜索" placeholder="搜索你关心的新闻"><label class="aiSwitch" title="搜索时生成 AI 综合回答"><input type="checkbox" id="aiEnabled" checked><span class="aiTrack"></span><span>AI 总结</span></label><button class="red" type="submit">搜索</button><div id="suggestions" hidden></div></form>
 <div class="trends" id="trends"></div>
 </div>
 </section>
 <main class="container grid">
 <div class="content">
-<div id="summary" hidden></div>
 <div class="panel" id="listing">
 <div class="tabs" id="tabs"></div>
 <div id="filters"></div>
 <div id="list"></div><div id="pagination"></div>
 </div>
 </div>
-<aside><div class="panel" id="related" hidden></div>
-<div class="panel ranking"><div class="panelTitle"><i data-icon="fire"></i><strong>社会热榜</strong><button id="heatInfo" title="热度计算说明" aria-label="热度计算说明"><i data-icon="help"></i></button><span id="updated"></span></div>
+<aside><div id="summary" hidden></div><div class="panel" id="related" hidden></div>
+<div class="panel ranking" id="ranking"><div class="panelTitle"><i data-icon="fire"></i><strong>社会热榜</strong><button id="heatInfo" title="热度计算说明" aria-label="热度计算说明"><i data-icon="help"></i></button><span id="updated"></span></div>
 <div id="heatExplain" hidden>综合发布时间、同题报道数量和本地阅读次数计算热度，随时间衰减。榜单对高度相似的报道去重。</div>
 <div id="hot"></div></div>
 <div class="panel" id="history"></div>
 </aside></main>
+<main id="chatWorkspace" class="chatWorkspace" hidden>
+ <section class="chatSessions" aria-label="对话列表"><div class="chatSideHead"><h2>知闻 AI</h2></div><button id="newChat" class="newChat" aria-label="新建对话"><span>＋</span>新建对话</button><p class="chatSideHint">最近的对话</p><div id="chatSessionList"></div></section>
+ <section class="chatCenter" aria-label="对话内容"><div class="chatTop"><div><span class="chatEyebrow">ZHIWEN AI</span><h2 id="chatTitle">知闻 AI</h2></div><div class="chatTopActions"><span id="chatModelName" class="chatModel"></span><button id="openChatNews" class="chatNewsToggle" hidden>相关新闻</button></div></div><div class="chatMessages" id="chatMessages" aria-live="polite"></div><form class="chatComposer" id="chatForm"><textarea id="chatInput" maxlength="220" rows="2" placeholder="提出你关心的新闻问题…" aria-label="输入新闻问题"></textarea><div class="chatComposeFoot"><span>基于新闻检索生成 · 引用可核查</span><button class="chatSend" id="sendChat" type="submit" aria-label="发送消息" title="发送消息">↑</button></div></form><p class="chatDisclaimer">AI 回答可能有误，请结合原文核对。</p></section>
+ <section class="chatNews" id="chatNews" aria-label="相关新闻和预览" hidden><div id="resizeChatNews" class="chatResize" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整相关新闻宽度"></div><div class="chatNewsHead"><div><span class="chatEyebrow">NEWS &amp; SOURCES</span><h2>相关新闻</h2></div><div class="chatNewsActions"><button id="backToSources" hidden>返回列表</button><button id="closeChatNews" aria-label="收起相关新闻">×</button></div></div><div id="chatNewsBody"></div></section>
+</main>
 <button id="goTop" aria-label="回到顶部" hidden><i data-icon="arrow"></i></button><footer>知闻 · 新闻信息检索系统 <span>仅供课程学习与研究</span></footer>
 <dialog id="modal"><button class="close" aria-label="关闭" id="close"><i data-icon="close"></i></button><div id="inside"></div></dialog>
 <div id="toast" hidden role="status"></div>
-<script src="/static/art.js"></script><script src="/static/main.js"></script>
+<script src="/static/art.js"></script><script src="/static/chat.js"></script><script src="/static/main.js"></script>
 </body></html>

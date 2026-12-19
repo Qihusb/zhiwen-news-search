@@ -1,0 +1,650 @@
+[
+  {
+    "case_id": "m01",
+    "model": "deepseek-flash",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.3473573999945074,
+    "answer": "根据报道，养老服务的新措施主要有：\n\n- 释放银发消费需求、提升消费能力，发挥消费补贴等政策牵引作用，打造一批银发消费新场景新业态，并推动供应链等应需改造升级[1]。\n- “十五五”期间支持建设2000家县级综合养老服务管理平台，推动乡镇（街道）区域养老服务中心服务覆盖率超过80%，确保基本建成县乡村三级养老服务网络；制定推进银发经济高质量发展的措施，有关部门将推出推进银发经济发展三年行动计划[2]。\n- 推动中度以上失能老年人养老服务消费补贴项目从“落地见效”向“提质创优”升级，引导更多养老服务机构、涉老经营主体、社会化平台参与，优化申请、使用、核销流程，通过“民政通”平台方便获取和提供服务[3]。\n- 初步建成覆盖城乡的养老服务“一张网”：县一级基本都有公办养老机构作为“总平台”“总调度”，一半以上乡镇（街道）建成区域养老服务中心，城市建嵌入式社区养老服务中心，农村建邻里互助点、农村幸福院[4]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 854,
+      "completion_tokens": 229,
+      "total_tokens": 1083,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 854
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m01",
+    "model": "qwen-local",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 0.9572189999744296,
+    "answer": "[1] 一财社论：需求侧治理是银发经济的动力装置（2026-02-25）",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 920,
+      "total_tokens": 951
+    }
+  },
+  {
+    "case_id": "m02",
+    "model": "deepseek-flash",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 0.7977092999499291,
+    "answer": "甘肃会宁地震后的应急措施包括：\n\n- 各方救援力量顶着严寒、冒着风雪挺进灾区一线，快速转运救治伤员、抢通受阻道路、抢修供电及通信设施，做好受灾群众转移安置工作，全力保障受灾群众基本生活[2]。\n- 展开救灾物资运输接力，火炉、活动板房和各类生活用品从各地紧急集结送往受灾群众身边[1]。\n- 在老君坡高速路口、平头川镇等地设置物资转运点，救援人员用绳索固定小货车上的活动板房、从大卡车上吊运活动板房[1]。\n- 电力人员往应急保障车上搬运电力物资[1]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1167,
+      "completion_tokens": 145,
+      "total_tokens": 1312,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1167
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m02",
+    "model": "qwen-local",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 64.31751299998723,
+    "answer": "[1] 风雪难挡救灾物资送往灾区",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 1300,
+      "total_tokens": 1314
+    }
+  },
+  {
+    "case_id": "m03",
+    "model": "qwen-local",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 10.215600399998948,
+    "answer": "[1] 生成式人工智能在教育领域有以下应用：\n1. 个性化学习支持\n2. 提高反馈质量\n3. 实现评估环节的部分自动化\n4. 一对一辅导\n5. 支持协作学习\n6. 增强教师表现\n7. 提升生产率和教学质量\n8. 促进创造力",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 981,
+      "total_tokens": 1057
+    }
+  },
+  {
+    "case_id": "m03",
+    "model": "deepseek-flash",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.5475948000093922,
+    "answer": "根据报道，人工智能在教育领域的应用主要包括：\n\n- **个性化学习支持**：生成式人工智能可规模化提供个性化学习支持，进行灵活、个性化的对话辅导，根据学习者需求调整解释方式和语言；智能辅导系统通过机器学习算法实时调整学习路径、节奏与难度[1][2]。\n- **提高反馈质量与评估自动化**：生成式人工智能可提高反馈质量，并实现评估环节的部分自动化[1]。\n- **支持协作学习与创造力**：除一对一辅导外，生成式人工智能也在支持协作学习，并可能支持创造力[1]。\n- **增强教师表现**：生成式人工智能有望提高教师生产率和教学质量，但过度依赖可能导致技能和教学专长丧失[1]。\n- **教学管理与制度决策**：AI已广泛应用于学习支持、教学管理与制度决策层面[2]。\n- **模拟与沉浸式技术**：AI模拟与沉浸式技术突破地理与物理限制，为医学、科学与历史教育提供高仿真场景[2]。\n- **包容性教育**：AI工具通过语音识别、实时字幕、情境互动等技术支持听障、自闭症谱系及其他特殊教育需求学生参与主流课堂[2]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 901,
+      "completion_tokens": 246,
+      "total_tokens": 1147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 901
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m04",
+    "model": "deepseek-flash",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.2758612000616267,
+    "answer": "- 动力电池回收利用体系建设：全国新能源汽车动力电池回收利用工作专班第二次会议总结2025年体系建设进展、部署2026年重点工作，指出动力电池已进入规模化退役阶段，要加快建立应对规模化退役的长效机制[1]。\n- 电池技术方向：工信部《工业绿色低碳发展“十五五”规划》提出推动新一代动力电池创新应用，加快研制大容量、高安全、全气候、长寿命锂电池产品，并拓展高性能锂电池在低空装备、智能机器人、电动船舶、电动工程机械、新能源农机等领域应用[2]。\n- 香港回收设施：香港首间大型电动车电池回收设施预计本月投入运作，将退役电池转化为再生黑粉；估算退役电池量由今年约1300公吨逐步上升至2030年约6700公吨[3]。\n- 民间回收再利用案例：英国博主用500颗回收自一次性电子烟的锂离子电池打造汽车动力电池组，规格为50V电压、2.5kWh容量，支持USB-C充电，实测最高时速64km/h、续航约29km，但最大输出电流仅120A，低于车辆峰值需求的300A[4]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 868,
+      "completion_tokens": 249,
+      "total_tokens": 1117,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 868
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m04",
+    "model": "qwen-local",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 8.601460500038229,
+    "answer": "[1] 全国新能源汽车动力电池回收利用工作专班第二次会议在京召开\n[2] 工信部：推动新一代动力电池、车规级芯片、车用操作系统创新应用\n[3] 香港：电动车电池回收设施本月投入运作，退役电池量未来5年逐步上升\n[4] 博主用500颗电子烟电池打造汽车动力电池 支持USB-C充电",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 948,
+      "total_tokens": 1038
+    }
+  },
+  {
+    "case_id": "m05",
+    "model": "qwen-local",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 9.00995380000677,
+    "answer": "[1] 美国商务部禁止先进芯片出口至中企海外子公司",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 1227,
+      "total_tokens": 1245
+    }
+  },
+  {
+    "case_id": "m05",
+    "model": "deepseek-flash",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.56238289992325,
+    "answer": "关于芯片出口管制的变化，综合报道如下：\n\n- 美国商务部工业和安全局（BIS）发布最新指导规则，明确即便相关实体注册地、运营地均在中国境外，只要实际总部归属中国境内实体主体，也将严格执行先进芯片出口许可证审核要求，未获许可一律不得供货；BIS称这是对2023年已落地出口许可证要求的规则澄清，并非新增管制条款[1]。\n- 美国商务部2025年5月宣布不再执行拜登政府任期最后阶段发布的AI扩散规则，该规则原本对全球所有AI芯片流通全链路设置通用许可要求，暂停执行后留下可绕开管制向中国关联主体供货的空间[1]。\n- 据知情人士透露，美国官员起草法规草案，拟在未获美国批准的情况下限制人工智能芯片向全球任何地方出口，将现行覆盖约40个国家的管制措施扩展至全球范围；拟议规定要求企业出口几乎所有英伟达和AMD等公司的AI加速器时都须获得美国许可[3]。\n- 草案中，若出口数量不超过1，000枚英伟达最新GB300图形处理器（GPU），将接受相对简化的审查并可能享有部分豁免；建设更大规模算力集群则需在申请出口许可前获得预先批准，并可能面临披露商业模式或允许美国政府实地检查等附加条件[3]。\n- 知情人士称，美国仅会向作出严格安全承诺并在美国人工智能领域进行“对等”投资的盟友批准此类出口，但草案并未明确投资比例[",
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 1138,
+      "completion_tokens": 320,
+      "total_tokens": 1458,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1138
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m06",
+    "model": "deepseek-flash",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.2810352999949828,
+    "answer": "报道中未提及在月球建立养老院。[1][2][3][4]",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 855,
+      "completion_tokens": 18,
+      "total_tokens": 873,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 855
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m06",
+    "model": "qwen-local",
+    "repeat": 1,
+    "success": true,
+    "http_status": 200,
+    "seconds": 6.017860500025563,
+    "answer": "没有提到。",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 922,
+      "total_tokens": 926
+    }
+  },
+  {
+    "case_id": "m01",
+    "model": "deepseek-flash",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.294517599977553,
+    "answer": "根据报道，养老服务的新措施主要有：\n\n- 进一步释放银发消费需求，提升消费能力，发挥消费补贴等政策牵引作用，打造一批银发消费新场景新业态[1]。\n- “十五五”期间支持建设2000家县级综合养老服务管理平台，推动乡镇（街道）区域养老服务中心服务覆盖率超过80%，确保基本建成县乡村三级养老服务网络[2]。\n- 制定推进银发经济高质量发展的措施，有关部门将推出推进银发经济发展三年行动计划，推进养老事业产业协同发展[2]。\n- 推动中度以上失能老年人养老服务消费补贴项目从“落地见效”向“提质创优”升级，让符合条件的老年人“领得上”消费券还能“花得好”；引导更多养老服务机构、涉老经营主体、社会化平台参与补贴项目，优化申请、使用、核销流程，通过“民政通”平台方便获取和提供服务[3]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 854,
+      "completion_tokens": 191,
+      "total_tokens": 1045,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 214
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m01",
+    "model": "qwen-local",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 10.42315469996538,
+    "answer": "[1] 一财社论：需求侧治理是银发经济的动力装置（2026-02-25）",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 920,
+      "total_tokens": 951
+    }
+  },
+  {
+    "case_id": "m02",
+    "model": "qwen-local",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 14.09512359998189,
+    "answer": "[1] 风雪难挡救灾物资送往灾区",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 1300,
+      "total_tokens": 1314
+    }
+  },
+  {
+    "case_id": "m02",
+    "model": "deepseek-flash",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 0.8449069999624044,
+    "answer": "甘肃会宁地震后的应急措施包括：\n\n- 各方救援力量顶着严寒、冒着风雪挺进灾区一线，快速转运救治伤员、抢通受阻道路、抢修供电及通信设施，做好受灾群众转移安置工作，全力保障受灾群众基本生活[2]。\n- 开展救灾物资运输接力，火炉、活动板房和各类生活用品从各地紧急集结送往受灾群众身边；在老君坡高速路口等处设物资转运点，救援人员用绳索固定小货车上的活动板房、从大卡车上吊运活动板房，电力人员往应急保障车上搬运电力物资[1]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1167,
+      "completion_tokens": 130,
+      "total_tokens": 1297,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 143
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m03",
+    "model": "deepseek-flash",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.1890809000469744,
+    "answer": "根据报道，人工智能在教育领域的应用主要包括：\n\n- **个性化学习支持**：生成式人工智能可规模化提供个性化学习支持，智能辅导系统通过机器学习算法实时调整学习路径、节奏与难度[1][2]。\n- **辅导**：生成式人工智能可进行灵活、个性化的对话，根据学习者需求调整解释方式和语言，用于一对一辅导[1]。\n- **协作学习与创造力支持**：生成式人工智能也在支持协作学习，并可能支持创造力[1]。\n- **提高反馈质量与评估自动化**：可提高反馈质量，并实现评估环节的部分自动化[1]。\n- **增强教师表现**：有望提高教师生产率和教学质量[1]。\n- **教学管理与制度决策**：AI已广泛应用于学习支持、教学管理与制度决策层面[2]。\n- **模拟与沉浸式技术**：为医学、科学与历史教育提供高仿真场景[2]。\n- **包容性教育**：通过语音识别、实时字幕、情境互动等技术支持听障、自闭症谱系及其他特殊教育需求学生参与主流课堂[2]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 901,
+      "completion_tokens": 225,
+      "total_tokens": 1126,
+      "prompt_tokens_details": {
+        "cached_tokens": 767
+      },
+      "prompt_cache_hit_tokens": 767,
+      "prompt_cache_miss_tokens": 134
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m03",
+    "model": "qwen-local",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 37.69331530004274,
+    "answer": "[1] 生成式人工智能在教育领域有以下应用：\n1. 个性化学习支持\n2. 提高反馈质量\n3. 实现评估环节的部分自动化\n4. 一对一辅导\n5. 支持协作学习\n6. 增强教师表现\n7. 提升生产率和教学质量\n8. 促进创造力",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 981,
+      "total_tokens": 1057
+    }
+  },
+  {
+    "case_id": "m04",
+    "model": "qwen-local",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 9.894220200018026,
+    "answer": "[1] 全国新能源汽车动力电池回收利用工作专班第二次会议在京召开\n[2] 工信部：推动新一代动力电池、车规级芯片、车用操作系统创新应用\n[3] 香港：电动车电池回收设施本月投入运作，退役电池量未来5年逐步上升\n[4] 博主用500颗电子烟电池打造汽车动力电池 支持USB-C充电",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 948,
+      "total_tokens": 1038
+    }
+  },
+  {
+    "case_id": "m04",
+    "model": "deepseek-flash",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.5866477999370545,
+    "answer": "- 动力电池回收利用体系建设：全国新能源汽车动力电池回收利用工作专班第二次会议总结2025年体系建设进展、部署2026年重点工作，指出动力电池已进入规模化退役阶段，要加快建立应对规模化退役的长效机制[1]。\n- 电池技术方向：推动新一代动力电池创新应用；加快研制大容量、高安全、全气候、长寿命锂电池产品，并拓展高性能锂电池在低空装备、智能机器人、电动船舶、电动工程机械、新能源农机等领域应用[2]。\n- 香港回收设施：首间大型电动车电池回收设施预计本月投入运作，将退役电池转化为再生黑粉；退役电池量估算由今年约1300公吨逐步上升至2030年约6700公吨[3]。\n- 回收电池再利用案例：英国博主用500颗回收自一次性电子烟的锂离子电池打造汽车动力电池组，规格为50V电压、2.5kWh容量，支持USB-C充电；实测最高时速可达64km/h、续航约29km，但最大输出电流仅120A，低于车辆峰值需求的300A[4]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 868,
+      "completion_tokens": 235,
+      "total_tokens": 1103,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 228
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m05",
+    "model": "deepseek-flash",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.4726505000144243,
+    "answer": "关于芯片出口管制的变化，综合报道如下：\n\n- 美国商务部工业和安全局（BIS）发布最新指导规则，明确即便相关实体注册地、运营地均位于中国境外，只要实际总部归属中国境内实体主体，也将严格执行先进芯片出口许可证审核要求，未获许可一律不得供货；BIS称这是对2023年已落地出口许可证要求的规则澄清，并非新增管制条款[1]。\n- 美国商务部2025年5月曾宣布不再执行拜登政府任期最后阶段发布的AI扩散规则，该规则原本对全球所有AI芯片流通全链路设置通用许可要求，暂停执行留下了可绕开管制向中国关联主体供货的空间[1]。\n- 据知情人士透露，美国官员起草法规草案，拟在未获美国批准的情况下限制AI芯片向全球任何地方出口，现行覆盖约40个国家的管制措施将扩展至全球范围；拟议规定要求企业出口几乎所有英伟达和AMD等公司的AI加速器时都须获得美国许可[3]。\n- 草案中，若出口数量不超过1，000枚英伟达最新GB300图形处理器（GPU），将接受相对简化的审查并可能享有部分豁免；建设更大规模算力集群则需在申请出口许可前获得预先批准，并可能面临附加条件，如披露商业模式或允许美国政府实地检查[3]。\n- 知情人士称，美国仅会向作出严格安全承诺并在美国人工智能领域进行“对等”投资的盟友批准此类出口，但草案并未明确投资",
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 1138,
+      "completion_tokens": 320,
+      "total_tokens": 1458,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 242
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m05",
+    "model": "qwen-local",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 9.38918089994695,
+    "answer": "[1] 美国商务部禁止先进芯片出口至中企海外子公司",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 1227,
+      "total_tokens": 1245
+    }
+  },
+  {
+    "case_id": "m06",
+    "model": "qwen-local",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 6.2769227999961,
+    "answer": "没有提到。",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 922,
+      "total_tokens": 926
+    }
+  },
+  {
+    "case_id": "m06",
+    "model": "deepseek-flash",
+    "repeat": 2,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.377137399977073,
+    "answer": "报道中未提及在月球建立养老院。[1][2][3][4]",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 855,
+      "completion_tokens": 18,
+      "total_tokens": 873,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 215
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m01",
+    "model": "qwen-local",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 6.810485599911772,
+    "answer": "[1] 一财社论：需求侧治理是银发经济的动力装置（2026-02-25）",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 920,
+      "total_tokens": 951
+    }
+  },
+  {
+    "case_id": "m01",
+    "model": "deepseek-flash",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 0.9650951999938115,
+    "answer": "根据报道，养老服务的新措施主要有：\n\n- 释放银发消费需求、提升消费能力，发挥消费补贴等政策牵引作用，打造一批银发消费新场景新业态，并推动现有供应链应需改造升级[1]。\n- “十五五”期间支持建设2000家县级综合养老服务管理平台，推动乡镇（街道）区域养老服务中心服务覆盖率超过80%，确保基本建成县乡村三级养老服务网络；制定推进银发经济高质量发展的措施，有关部门将推出推进银发经济发展三年行动计划[2]。\n- 推动中度以上失能老年人养老服务消费补贴项目从“落地见效”向“提质创优”升级，引导更多养老服务机构、涉老经营主体、社会化平台参与，优化申请、使用、核销流程，通过“民政通”平台方便获取和提供服务[3]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 854,
+      "completion_tokens": 171,
+      "total_tokens": 1025,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 214
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m02",
+    "model": "deepseek-flash",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.1870726000051945,
+    "answer": "根据报道，甘肃会宁地震后的应急措施包括：\n\n- 各方救援力量顶着严寒、冒着风雪挺进灾区一线，快速转运救治伤员、抢通受阻道路、抢修供电及通信设施，做好受灾群众转移安置工作，全力保障受灾群众基本生活[2]。\n- 展开救灾物资运输接力，火炉、活动板房和各类生活用品从各地紧急集结送往受灾群众身边[1]。\n- 在会宁县老君坡高速路口、平头川镇等地设置物资转运点，救援人员用绳索固定小货车上的活动板房、从大卡车上吊运活动板房[1]。\n- 电力人员往应急保障车上搬运电力物资[1]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1167,
+      "completion_tokens": 151,
+      "total_tokens": 1318,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 143
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m02",
+    "model": "qwen-local",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 9.895036500063725,
+    "answer": "[1] 风雪难挡救灾物资送往灾区",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 1300,
+      "total_tokens": 1314
+    }
+  },
+  {
+    "case_id": "m03",
+    "model": "qwen-local",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 9.88132099993527,
+    "answer": "[1] 生成式人工智能在教育领域有以下应用：\n1. 个性化学习支持\n2. 提高反馈质量\n3. 实现评估环节的部分自动化\n4. 一对一辅导\n5. 支持协作学习\n6. 增强教师表现\n7. 提升生产率和教学质量\n8. 促进创造力",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 981,
+      "total_tokens": 1057
+    }
+  },
+  {
+    "case_id": "m03",
+    "model": "deepseek-flash",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.4087997999740764,
+    "answer": "根据报道，人工智能在教育领域的应用主要包括：\n\n- **个性化学习支持**：生成式人工智能可规模化提供个性化学习支持，智能辅导系统通过机器学习算法实时调整学习路径、节奏与难度[1][2]。\n- **辅导**：生成式人工智能可进行灵活、个性化的对话，根据学习者需求调整解释方式和语言，用于一对一辅导[1]。\n- **协作学习与创造力支持**：生成式人工智能也在支持协作学习，并可能支持创造力[1]。\n- **提高反馈质量与评估自动化**：有证据表明其可提高反馈质量，并实现评估环节的部分自动化[1]。\n- **增强教师表现**：有望提高教师生产率和教学质量，但过度依赖可能导致技能和教学专长丧失[1]。\n- **教学管理与制度决策**：AI已广泛应用于学习支持、教学管理与制度决策层面[2]。\n- **模拟与沉浸式技术**：为医学、科学与历史教育提供高仿真场景，突破地理与物理限制[2]。\n- **包容性教育**：通过语音识别、实时字幕、情境互动等技术支持听障、自闭症谱系及其他特殊教育需求学生参与主流课堂[2]。\n\n此外，中国相关政策提出强化人工智能赋能教育、加快人工智能人才培育、深化人工智能普及应用[4]，黑龙江省方案提出推动人工智能在教育领域常态化应用、丰富适配各类教学场景的数字教育资源[3]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 901,
+      "completion_tokens": 288,
+      "total_tokens": 1189,
+      "prompt_tokens_details": {
+        "cached_tokens": 767
+      },
+      "prompt_cache_hit_tokens": 767,
+      "prompt_cache_miss_tokens": 134
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m04",
+    "model": "deepseek-flash",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 2.275100899976678,
+    "answer": "- 动力电池回收利用体系建设：全国新能源汽车动力电池回收利用工作专班第二次会议指出，当前我国新能源汽车动力电池已进入规模化退役阶段，要加快健全废旧动力电池回收利用体系，建立应对动力电池规模化退役的长效机制[1]。\n- 香港回收设施：香港首间大型电动车电池回收设施预计于2026年6月投入运作，将退役电池转化为再生黑粉；估算退役电池量由2026年约1300公吨逐步上升至2030年约6700公吨[3]。\n- 电池技术方向：《工业绿色低碳发展“十五五”规划》提出推动新一代动力电池、车规级芯片、车用操作系统创新应用，加快研制大容量、高安全、全气候、长寿命锂电池产品，并拓展高性能锂电池在低空装备、智能机器人、电动船舶、电动工程机械、新能源农机等领域应用[2]。\n- 回收电池再利用案例：英国博主用500颗回收自一次性电子烟的锂离子电池打造汽车动力电池组，规格为50V电压、2.5kWh容量，支持USB-C充电；实测最高时速可达64km/h、续航约29km，但最大输出电流仅120A，低于车辆峰值需求的300A[4]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 868,
+      "completion_tokens": 264,
+      "total_tokens": 1132,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 228
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m04",
+    "model": "qwen-local",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 10.092220799997449,
+    "answer": "[1] 全国新能源汽车动力电池回收利用工作专班第二次会议在京召开\n[2] 工信部：推动新一代动力电池、车规级芯片、车用操作系统创新应用\n[3] 香港：电动车电池回收设施本月投入运作，退役电池量未来5年逐步上升\n[4] 博主用500颗电子烟电池打造汽车动力电池 支持USB-C充电",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 948,
+      "total_tokens": 1038
+    }
+  },
+  {
+    "case_id": "m05",
+    "model": "qwen-local",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 9.637269299943,
+    "answer": "[1] 美国商务部禁止先进芯片出口至中企海外子公司",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 1227,
+      "total_tokens": 1245
+    }
+  },
+  {
+    "case_id": "m05",
+    "model": "deepseek-flash",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 1.5385872999904677,
+    "answer": "关于芯片出口管制的变化，综合报道如下：\n\n- 美国商务部工业和安全局（BIS）发布最新指导规则，明确即便相关实体注册地、运营地均位于中国境外，只要实际总部归属中国境内实体主体，也将严格执行先进芯片出口许可证审核要求，未获许可一律不得供货；BIS称这是对2023年已落地出口许可证要求的规则澄清，并非新增管制条款[1]。\n- 美国商务部2025年5月宣布不再执行拜登政府任期最后阶段发布的AI扩散规则，该规则原本对全球所有AI芯片流通全链路设置通用许可要求，暂停执行后留下可绕开管制向中国关联主体供货的空间[1]。\n- 据知情人士透露，美国官员起草法规草案，拟在未获美国批准的情况下限制AI芯片向全球任何地方出口，要求企业出口几乎所有英伟达和AMD等公司的AI加速器时都须获得美国许可，现行覆盖约40个国家的管制措施将扩展至全球范围；出口不超过1，000枚英伟达最新GB300图形处理器（GPU）将接受相对简化审查并可能享有部分豁免，建设更大规模算力集群需在申请出口许可前获得预先批准并可能面临附加条件（如披露商业模式或允许美国政府实地检查）[3]。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1138,
+      "completion_tokens": 270,
+      "total_tokens": 1408,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 242
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m06",
+    "model": "deepseek-flash",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 0.533781599951908,
+    "answer": "报道中未提及在月球建立养老院。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 855,
+      "completion_tokens": 10,
+      "total_tokens": 865,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 215
+    },
+    "returned_model": "deepseek-flash"
+  },
+  {
+    "case_id": "m06",
+    "model": "qwen-local",
+    "repeat": 3,
+    "success": true,
+    "http_status": 200,
+    "seconds": 6.488825500011444,
+    "answer": "没有提到。",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 922,
+      "total_tokens": 926
+    }
+  }
+]

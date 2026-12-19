@@ -1,0 +1,18 @@
+{
+  "local_start_seconds": 2.7661456000059843,
+  "local_warmup_success": true,
+  "warmup_included": false,
+  "deepseek_first_request_is_scored": true,
+  "temperature": 0.1,
+  "max_tokens": 320,
+  "qwen_seed": 17,
+  "deepseek_thinking": "disabled",
+  "requests_per_case_per_model": 3,
+  "remote_available": true,
+  "resume_warmups": [
+    {
+      "local_start_seconds": 1.7376608999911696,
+      "local_warmup_success": true
+    }
+  ]
+}

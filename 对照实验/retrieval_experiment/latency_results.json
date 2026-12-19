@@ -1,0 +1,66 @@
+{
+  "snapshot": "snapshot.db",
+  "queries": 8,
+  "repetitions_per_query": 10,
+  "total_samples": 480,
+  "catalog_init_ms": 2112.144900020212,
+  "first_encode_including_model_load_ms": 390.7246000599116,
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "protocol": "Warm process and OS caches; serial retrieval-only; no HTTP, rendering, snippets, article fetch, LLM, concurrency, or full cold start; randomized order.",
+  "summary": {
+    "uncached": {
+      "bm25": {
+        "n": 80,
+        "p50_ms": 4.2544,
+        "p95_ms": 11.4832,
+        "mean_ms": 5.0469475,
+        "min_ms": 1.5754,
+        "max_ms": 12.4201
+      },
+      "dense": {
+        "n": 80,
+        "p50_ms": 5.234,
+        "p95_ms": 5.82,
+        "mean_ms": 5.279605,
+        "min_ms": 4.6285,
+        "max_ms": 7.16
+      },
+      "hybrid": {
+        "n": 80,
+        "p50_ms": 9.806750000000001,
+        "p95_ms": 16.2398,
+        "mean_ms": 10.24593375,
+        "min_ms": 6.5599,
+        "max_ms": 17.4212
+      }
+    },
+    "cached": {
+      "bm25": {
+        "n": 80,
+        "p50_ms": 4.2888,
+        "p95_ms": 11.2423,
+        "mean_ms": 4.830425,
+        "min_ms": 1.5709,
+        "max_ms": 11.9468
+      },
+      "dense": {
+        "n": 80,
+        "p50_ms": 2.9245,
+        "p95_ms": 3.5187,
+        "mean_ms": 2.93823,
+        "min_ms": 2.3415,
+        "max_ms": 3.8959
+      },
+      "hybrid": {
+        "n": 80,
+        "p50_ms": 7.09925,
+        "p95_ms": 14.5142,
+        "mean_ms": 7.77084875,
+        "min_ms": 4.3377,
+        "max_ms": 17.2201
+      }
+    }
+  }
+}
